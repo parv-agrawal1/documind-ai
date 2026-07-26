@@ -1,0 +1,20 @@
+ALEX R. MERCER
+Email: alex.mercer@email.com | Phone: +1 (555) 234-5678 | Location: San Francisco, CA
+LinkedIn: linkedin.com/in/alex-mercer-ai | GitHub: github.com/alex-mercer
+
+PROFESSIONAL SUMMARY
+Senior AI / ML Platform Engineer with 6+ years of specialized experience in LLM post-training, LoRA fine-tuning, constrained generation (Pydantic/Outlines), and high-throughput document extraction pipelines.
+
+TECHNICAL SKILLS
+- Programming: Python, C++, SQL, Bash, JavaScript/HTML5
+- Machine Learning & LLMs: PyTorch, HuggingFace Transformers, PEFT/LoRA, vLLM, Ollama, DeepSeek-V3, LLaMA-3
+- MLOps & Infrastructure: FastAPI, Docker, Kubernetes, Ray, Triton Inference Server, PostgreSQL, Redis
+
+EDUCATION
+B.S. in Computer Science - University of California, Berkeley (Graduated 2020, GPA 3.88/4.0)
+
+WORK EXPERIENCE
+Lead ML Engineer | NeuralData Systems (Jan 2023 – Present)
+- Fine-tuned LLaMA-3-8B on 20K labeled documents using LoRA (r=16) for structured field extraction.
+- Achieved 93.4% field-level accuracy on invoice parsing, reducing manual review time by 61%.
+- Architected Pydantic-constrained validation pipeline processing 145 documents per second.

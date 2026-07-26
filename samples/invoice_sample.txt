@@ -1,0 +1,26 @@
+================================================================================
+                               INVOICE # INV-2026-9042
+================================================================================
+Vendor: Apex Cloud Infrastructure Solutions Inc.
+Address: 500 Enterprise Way, Suite 300, San Francisco, CA 94107
+Tax ID / VAT: US-99481029-TX
+Date: 2026-07-25
+Due Date: 2026-08-24
+Payment Terms: Net 30 Days
+
+BILL TO:
+Quantum Dynamics Analytics LLC
+120 Wall Street, Floor 18, New York, NY 10005
+
+DESCRIPTION OF SERVICES / PRODUCTS:
+--------------------------------------------------------------------------------
+1. Fine-Tuned LLaMA-3 8B Dedicated GPU Cluster (4x A100 80GB)     $3,200.00
+2. Enterprise Vector Index & Constrained Pydantic Validator       $1,300.00
+--------------------------------------------------------------------------------
+Subtotal:                                                         $4,500.00
+Tax (8.0%):                                                       $360.00
+Total Due:                                                        $4,860.00
+--------------------------------------------------------------------------------
+Please remit payment via ACH / Wire Transfer.
+Bank: Silicon Valley Commercial Bank | Routing: 121000358 | Account: 88492019
+Thank you for your partnership!

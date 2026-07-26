@@ -1,0 +1,21 @@
+MASTER SERVICES & NON-DISCLOSURE AGREEMENT
+
+This Agreement is made and entered into as of January 15, 2026 (the "Effective Date"), by and between:
+
+Party A: Apex Innovations Corp, a California corporation with offices at 100 Technology Drive, San Jose, CA 95110 ("Service Provider").
+Party B: Nexus Tech Enterprises LLC, a Delaware limited liability company with offices at 500 Congress Avenue, Austin, TX 78701 ("Client").
+
+1. ENGAGEMENT AND SERVICES
+Service Provider shall design, fine-tune, and deploy custom LLaMA-3 domain models for structured document entity extraction and validation.
+
+2. TERM AND EXPIRATION
+This Agreement shall commence on the Effective Date and shall remain in full force and effect until January 14, 2028, unless earlier terminated in accordance with Section 3.
+
+3. TERMINATION
+Either party may terminate this Agreement without cause by providing at least 30 days prior written notice to the other party.
+
+4. GOVERNING LAW AND JURISDICTION
+This Agreement shall be governed by and construed under the laws of the State of California, without regard to choice of law principles. Any dispute arising hereunder shall be subject to the exclusive jurisdiction of the state and federal courts located in San Francisco County.
+
+5. LIMITATION OF LIABILITY
+IN NO EVENT SHALL EITHER PARTY'S AGGREGATE LIABILITY EXCEED $1,000,000 USD OR THE TOTAL FEES PAID HEREUNDER IN THE PRECEDING TWELVE (12) MONTHS.

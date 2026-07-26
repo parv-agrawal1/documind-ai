@@ -1,0 +1,26 @@
+CLINICAL ENCOUNTER & MEDICAL EHR RECORD
+
+Patient Name: Eleanor Vance
+Patient ID (MRN): MRN-8839102
+DOB: 1985-04-12 (Age: 41)
+Visit Date: 2026-07-20
+Attending Physician: Dr. Marcus Thorne, MD
+Department: Neurology Clinic, St. Jude Medical Center
+
+CHIEF COMPLAINT:
+Patient reports persistent severe throbbing migraines accompanied by visual aura and light sensitivity over the past 5 days.
+
+ASSESSMENT & DIAGNOSIS:
+1. Acute Migraine with Aura (ICD-10 Code: G43.109)
+2. Mild Dehydration (ICD-10 Code: E86.0)
+
+PRESCRIBED MEDICATIONS & PLAN:
+- Sumatriptan Succinate 50mg - Take 1 tablet at onset of migraine aura, max 200mg/day.
+- Ondansetron 4mg - Take 1 tablet orally every 8 hours as needed for accompanying nausea.
+- Hydration protocol: 2.5 liters oral fluids daily.
+
+VITAL SIGNS RECORDED:
+Blood Pressure: 118/76 mmHg | Heart Rate: 72 bpm | Temperature: 98.6 F
+
+FOLLOW UP:
+Re-evaluate in clinic in 14 days if symptoms persist or increase in frequency.

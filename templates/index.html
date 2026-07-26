@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind AI | Enterprise Extractor</title>
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-brain neon-text"></i>
+                <span>DocuMind AI</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-tab="extract">
+                    <i class="fa-solid fa-file-code"></i> Data Extraction
+                </a>
+                <a href="#" class="nav-item" data-tab="analytics">
+                    <i class="fa-solid fa-chart-line"></i> Analytics & Benchmarks
+                </a>
+                <a href="#" class="nav-item" data-tab="lora-tuner">
+                    <i class="fa-solid fa-microchip"></i> LoRA Fine-Tuning
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Page: Extract -->
+            <div id="tab-extract" class="tab-page active">
+                <!-- Audit Banner -->
+                <div id="audit-banner" class="audit-banner hidden">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="audit-message"></span>
+                </div>
+
+                <div class="split-view">
+                    <!-- Left: Input -->
+                    <div class="panel input-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-file-import"></i> Source Document</h3>
+                        </div>
+                        
+                        <div class="panel-body">
+                            <div class="control-group">
+                                <label>Extraction Schema</label>
+                                <select id="select-schema" class="glass-select">
+                                    <option value="invoice">Invoice / Receipt</option>
+                                    <option value="resume">Resume / CV</option>
+                                    <option value="medical">Medical Record</option>
+                                    <option value="contract">Legal Contract</option>
+                                </select>
+                            </div>
+                            
+                            <div class="control-group">
+                                <label>Model Engine</label>
+                                <select id="select-model" class="glass-select">
+                                    <option value="nemotron-openrouter" selected>Nvidia Nemotron 120B (OpenRouter API)</option>
+                                    <option value="llama3-8b-lora">Fine-Tuned LLaMA-3-8B (LoRA r=16)</option>
+                                </select>
+                            </div>
+
+                            <div class="preset-pills">
+                                <button class="preset-btn active" data-preset="invoice">Invoice</button>
+                                <button class="preset-btn" data-preset="resume">Resume</button>
+                                <button class="preset-btn" data-preset="contract">Contract</button>
+                                <button id="btn-quick-sample" class="btn-icon" title="Load Random Sample"><i class="fa-solid fa-dice"></i></button>
+                            </div>
+
+                            <textarea id="raw-document-text" class="glass-textarea" placeholder="Paste raw text here..."></textarea>
+                            
+                            <div class="action-bar">
+                                <button class="btn-secondary" onclick="document.getElementById('file-upload').click()">
+                                    <i class="fa-solid fa-upload"></i> Upload
+                                </button>
+                                <input type="file" id="file-upload" style="display:none">
+                                
+                                <button id="btn-clear-text" class="btn-secondary">
+                                    <i class="fa-solid fa-trash"></i> Clear
+                                </button>
+                                
+                                <button id="btn-new-extract" class="btn-primary neon-btn">
+                                    <i class="fa-solid fa-play"></i> Run Extraction
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Output -->
+                    <div class="panel output-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-code"></i> Structured Payload</h3>
+                            <div class="view-toggles">
+                                <button id="btn-view-form" class="toggle-btn active">Form</button>
+                                <button id="btn-view-json" class="toggle-btn">JSON</button>
+                                <button id="btn-export-current" class="toggle-btn"><i class="fa-solid fa-download"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="panel-body relative">
+                            <!-- Form View -->
+                            <div id="extracted-form-container" class="dynamic-form">
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-arrow-left-long"></i>
+                                    <p>Paste text or load preset to begin.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- JSON View -->
+                            <div id="extracted-json-container" class="hidden" style="height: 100%;">
+                                <pre><code id="json-code-block">// Extracted JSON payload...</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page: Analytics -->
+            <div id="tab-analytics" class="tab-page">
+                <div class="metrics-bar">
+                    <div class="metric-card">
+                        <span class="metric-title">Field Accuracy</span>
+                        <span class="metric-value neon-green" id="stat-accuracy"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-title">Time Reduced</span>
+                        <span class="metric-value neon-blue" id="stat-time-saved"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-title">P50 Latency</span>
+                        <span class="metric-value neon-purple" id="stat-latency"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-title">Throughput</span>
+                        <span class="metric-value neon-pink" id="stat-throughput"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                    </div>
+                </div>
+
+                <div class="panel mb-4">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-chart-pie"></i> Field-Level Accuracy Breakdown</h3>
+                    </div>
+                    <div class="panel-body" style="height: 300px;">
+                        <canvas id="fieldAccuracyChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-scale-balanced"></i> Model Comparisons (Automated Eval)</h3>
+                        <div>
+                            <button id="btn-export-csv-file" class="btn-icon"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+                            <button id="btn-export-json-file" class="btn-icon"><i class="fa-solid fa-file-code"></i> Export JSON</button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <table id="model-comparison-table" class="glass-table">
+                            <thead>
+                                <tr>
+                                    <th>Model Name</th>
+                                    <th>Field Accuracy</th>
+                                    <th>F1 Score</th>
+                                    <th>Latency (P50)</th>
+                                    <th>Cost / 1k</th>
+                                    <th>Manual Review Reduction</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page: LoRA Fine-Tuning -->
+            <div id="tab-lora-tuner" class="tab-page">
+                <div class="split-view">
+                    <div class="panel" style="flex: 1;">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-sliders"></i> Hyperparameters</h3>
+                        </div>
+                        <div class="panel-body" id="params-table-container">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    
+                    <div class="panel" style="flex: 2;">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-chart-line"></i> Training vs Validation Loss</h3>
+                        </div>
+                        <div class="panel-body">
+                            <canvas id="lossChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
